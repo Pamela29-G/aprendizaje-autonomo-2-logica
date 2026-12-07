@@ -1,2 +1,4 @@
 # aprendizaje-autonomo-2-logica
 DISEÑO DE DIAGRAMAS DE FUNCIONALIDAD Y ARQUITECTURA PREVIO AL DESARROLLO DE SOFTWARE 
+ConclusionesE
+Diseño previo mediante diagramas de casos de uso, flujo y arquitectura por capas permitió estructurar el código en módulos independientes, evitando duplicidad de lógica y facilitando la depuración de errores.   La combinación de estructuras condicionales para el control de reglas de negocio y estructuras repetitivas para la construcción de alfabetos criptográficos garantiza que toda contraseña generada cumpla con los estándares mínimos de seguridad exigidos por el problema.   El uso del módulo secrets en Python frente a generadores pseudoaleatorios convencionales proporciona una base sólida y segura para herramientas orientadas a la protección de credenciales digitales.
