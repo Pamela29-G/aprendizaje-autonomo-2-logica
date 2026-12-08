@@ -3,57 +3,53 @@ import string
 
 
 class ModuloGeneracionSegura:
-    """
-    Módulo encargado de la generación criptográficamente segura de contraseñas.
-    Implementa el 'Módulo de Generación Segura' definido en la arquitectura.
-    """
 
     CATEGORIAS = {
         "mayusculas": string.ascii_uppercase,
         "minusculas": string.ascii_lowercase,
         "numeros": string.digits,
-        "simbolos": "!@#$%^&*()-_=+[]{}|;:,.<>?/",
+        "simbolos": "!@#$%&*?"
     }
 
     @classmethod
-    def generar(cls, longitud: int, opciones: dict[str, bool]) -> str:
-        """
-        Construye el universo de caracteres, garantiza al menos 1 carácter
-        de cada tipo elegido y rellena hasta completar la longitud solicitada.
-        """
-        conjunto_total = ""
-        caracteres_obligatorios = []
+    def generar(cls, longitud, opciones):
 
-        # ESTRUCTURA REPETITIVA (Bucle for):
-        # Recorre las categorías activas para construir el universo de caracteres
-        # y garantizar al menos un carácter obligatorio por cada tipo seleccionado.
-        for clave, activo in opciones.items():
-            # ESTRUCTURA LÓGICA (Condicional if):
-            if activo and clave in cls.CATEGORIAS:
-                alfabeto = cls.CATEGORIAS[clave]
-                conjunto_total += alfabeto
-                caracteres_obligatorios.append(secrets.choice(alfabeto))
+        caracteres = ""
+        contrasena = []
 
-        if not conjunto_total:
-            raise ValueError("Error interno: conjunto de caracteres vacío.")
+        # Recorrer las categorías seleccionadas
+        for categoria, activa in opciones.items():
 
-        restantes = longitud - len(caracteres_obligatorios)
+            if activa:
+                alfabeto = cls.CATEGORIAS[categoria]
+                caracteres += alfabeto
 
-        # ESTRUCTURA REPETITIVA (Bucle for):
-        # Completa los caracteres restantes utilizando aleatoriedad criptográfica.
-        caracteres_aleatorios = [
-            secrets.choice(conjunto_total) for _ in range(restantes)
-        ]
+                # Agregar un carácter obligatorio
+                contrasena.append(secrets.choice(alfabeto))
 
-        password_lista = caracteres_obligatorios + caracteres_aleatorios
-        cls._mezclar_seguro(password_lista)
+        # Verificar que exista alguna categoría seleccionada
+        if not caracteres:
+            raise ValueError("Seleccione al menos una categoría.")
 
-        return "".join(password_lista)
+        # Completar la longitud de la contraseña
+        while len(contrasena) < longitud:
+            contrasena.append(secrets.choice(caracteres))
 
-    @staticmethod
-    def _mezclar_seguro(lista: list[str]) -> None:
-        """Mezcla la lista in-place usando Fisher-Yates con secrets.randbelow."""
-        # ESTRUCTURA REPETITIVA (Bucle for inverso):
-        for i in range(len(lista) - 1, 0, -1):
-            j = secrets.randbelow(i + 1)
-            lista[i], lista[j] = lista[j], lista[i]
+        # Mezclar los caracteres
+        secrets.SystemRandom().shuffle(contrasena)
+
+        return "".join(contrasena)
+
+
+# PROGRAMA PRINCIPAL
+
+opciones = {
+    "mayusculas": True,
+    "minusculas": True,
+    "numeros": True,
+    "simbolos": True
+}
+
+resultado = ModuloGeneracionSegura.generar(12, opciones)
+
+print("Contraseña generada:", resultado)
